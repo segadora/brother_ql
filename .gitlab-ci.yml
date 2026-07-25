@@ -1,0 +1,14 @@
+stages:
+  - test
+
+test:
+  stage: test
+  image: python:3.12-slim
+  before_script:
+    - pip install --no-cache-dir -r requirements-test.txt
+  script:
+    - python -m pytest --junitxml=report.xml --cov=custom_components/brother_ql --cov-report=term
+  artifacts:
+    when: always
+    reports:
+      junit: report.xml

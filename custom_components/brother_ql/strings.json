@@ -1,0 +1,100 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add Brother QL printer",
+        "description": "Enter the network details of your Brother QL label printer.",
+        "data": {
+          "name": "Name",
+          "host": "IP address or hostname",
+          "port": "Port",
+          "model": "Printer model",
+          "label_size": "Default label size"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the printer. Check the IP address, port, and that the printer is powered on and connected to the network."
+    },
+    "abort": {
+      "already_configured": "A printer with this address is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Update Brother QL printer",
+        "data": {
+          "name": "Name",
+          "host": "IP address or hostname",
+          "port": "Port",
+          "model": "Printer model",
+          "label_size": "Default label size"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the printer. Check the IP address, port, and that the printer is powered on and connected to the network."
+    }
+  },
+  "entity": {
+    "button": {
+      "test_print": {
+        "name": "Test print"
+      }
+    },
+    "sensor": {
+      "device_id": {
+        "name": "Device ID"
+      }
+    }
+  },
+  "services": {
+    "print_text": {
+      "name": "Print text label",
+      "description": "Render a text string and print it on a Brother QL label printer.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": "The Brother QL printer device to print on."
+        },
+        "text": {
+          "name": "Text",
+          "description": "The text to print. Use newlines for multiple lines."
+        },
+        "font": {
+          "name": "Font",
+          "description": "Font family/weight to render the text with."
+        },
+        "font_size": {
+          "name": "Font size",
+          "description": "Font size in points."
+        },
+        "align": {
+          "name": "Text alignment",
+          "description": "Horizontal alignment of multi-line text."
+        },
+        "orientation": {
+          "name": "Orientation",
+          "description": "Standard prints text reading across the label as it comes out of the printer. Rotated turns the text 90 degrees."
+        },
+        "margin": {
+          "name": "Margin",
+          "description": "Margin as a percentage of the font size, applied around the text on endless labels."
+        },
+        "threshold": {
+          "name": "Black/white threshold",
+          "description": "Threshold (0-100) used to convert the rendered text to black and white."
+        },
+        "label_count": {
+          "name": "Copies",
+          "description": "Number of copies to print."
+        },
+        "cut": {
+          "name": "Cut after printing",
+          "description": "Whether the printer should cut the label after printing (if supported)."
+        }
+      }
+    }
+  }
+}

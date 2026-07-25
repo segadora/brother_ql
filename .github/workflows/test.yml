@@ -1,0 +1,22 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: python:3.12-slim
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: pip install --no-cache-dir -r requirements-test.txt
+      - name: Run tests
+        run: python -m pytest --junitxml=report.xml --cov=custom_components/brother_ql --cov-report=term
+      - name: Upload test report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report
+          path: report.xml

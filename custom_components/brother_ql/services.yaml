@@ -1,0 +1,102 @@
+print_text:
+  name: Print text label
+  description: Render a text string and print it on a Brother QL label printer.
+  fields:
+    device_id:
+      name: Printer
+      description: The Brother QL printer device to print on.
+      required: true
+      selector:
+        device:
+          integration: brother_ql
+    text:
+      name: Text
+      description: The text to print. Use newlines for multiple lines.
+      required: true
+      example: "Hello world"
+      selector:
+        text:
+          multiline: true
+    font:
+      name: Font
+      description: Font family/weight to render the text with.
+      default: sans_bold
+      selector:
+        select:
+          options:
+            - "sans"
+            - "sans_bold"
+            - "serif"
+            - "serif_bold"
+            - "mono"
+            - "mono_bold"
+    font_size:
+      name: Font size
+      description: Font size in points.
+      default: 90
+      selector:
+        number:
+          min: 8
+          max: 400
+          step: 1
+          mode: box
+    align:
+      name: Text alignment
+      description: Horizontal alignment of multi-line text.
+      default: center
+      selector:
+        select:
+          options:
+            - "left"
+            - "center"
+            - "right"
+    orientation:
+      name: Orientation
+      description: >-
+        Standard prints text reading across the label as it comes out of the
+        printer. Rotated turns the text 90 degrees, useful for spine/endless
+        labels read sideways.
+      default: standard
+      selector:
+        select:
+          options:
+            - "standard"
+            - "rotated"
+    margin:
+      name: Margin
+      description: >-
+        Margin as a percentage of the font size, applied around the text on
+        endless labels.
+      default: 10
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+          mode: box
+    threshold:
+      name: Black/white threshold
+      description: Threshold (0-100) used to convert the rendered text to black and white.
+      default: 70
+      selector:
+        number:
+          min: 0
+          max: 100
+          step: 1
+          mode: box
+    label_count:
+      name: Copies
+      description: Number of copies to print.
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 50
+          step: 1
+          mode: box
+    cut:
+      name: Cut after printing
+      description: Whether the printer should cut the label after printing (if supported).
+      default: true
+      selector:
+        boolean:

@@ -1,0 +1,100 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tilføj Brother QL-printer",
+        "description": "Indtast netværksoplysningerne for din Brother QL-labelprinter.",
+        "data": {
+          "name": "Navn",
+          "host": "IP-adresse eller værtsnavn",
+          "port": "Port",
+          "model": "Printermodel",
+          "label_size": "Standard labelstørrelse"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kunne ikke oprette forbindelse til printeren. Tjek IP-adressen, porten, og at printeren er tændt og forbundet til netværket."
+    },
+    "abort": {
+      "already_configured": "En printer med denne adresse er allerede konfigureret."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opdater Brother QL-printer",
+        "data": {
+          "name": "Navn",
+          "host": "IP-adresse eller værtsnavn",
+          "port": "Port",
+          "model": "Printermodel",
+          "label_size": "Standard labelstørrelse"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Kunne ikke oprette forbindelse til printeren. Tjek IP-adressen, porten, og at printeren er tændt og forbundet til netværket."
+    }
+  },
+  "entity": {
+    "button": {
+      "test_print": {
+        "name": "Testudskrift"
+      }
+    },
+    "sensor": {
+      "device_id": {
+        "name": "Enheds-id"
+      }
+    }
+  },
+  "services": {
+    "print_text": {
+      "name": "Udskriv tekstlabel",
+      "description": "Render en tekststreng og udskriv den på en Brother QL-labelprinter.",
+      "fields": {
+        "device_id": {
+          "name": "Printer",
+          "description": "Den Brother QL-printerenhed, der skal udskrives på."
+        },
+        "text": {
+          "name": "Tekst",
+          "description": "Teksten der skal udskrives. Brug linjeskift til flere linjer."
+        },
+        "font": {
+          "name": "Skrifttype",
+          "description": "Skrifttype/vægt til at rendere teksten med."
+        },
+        "font_size": {
+          "name": "Skriftstørrelse",
+          "description": "Skriftstørrelse i punkter."
+        },
+        "align": {
+          "name": "Tekstjustering",
+          "description": "Vandret justering af tekst med flere linjer."
+        },
+        "orientation": {
+          "name": "Retning",
+          "description": "Standard udskriver tekst, der læses på tværs af labelen, som den kommer ud af printeren. Roteret drejer teksten 90 grader."
+        },
+        "margin": {
+          "name": "Margen",
+          "description": "Margen som en procentdel af skriftstørrelsen, anvendt omkring teksten på endeløse labels."
+        },
+        "threshold": {
+          "name": "Sort/hvid-tærskel",
+          "description": "Tærskel (0-100) brugt til at konvertere den renderede tekst til sort/hvid."
+        },
+        "label_count": {
+          "name": "Antal kopier",
+          "description": "Antal kopier der skal udskrives."
+        },
+        "cut": {
+          "name": "Afskær efter udskrivning",
+          "description": "Om printeren skal afskære labelen efter udskrivning (hvis understøttet)."
+        }
+      }
+    }
+  }
+}
